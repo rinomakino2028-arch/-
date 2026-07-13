@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星読み占い ✦ 今日のあなたの運勢</title>
+  <meta name="description" content="今日の運勢・おみくじ・タロット・星座占いが楽しめる無料の占いアプリ" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars-bg" id="starsBg"></div>
+
+  <header class="site-header">
+    <h1 class="logo">✦ 星読み占い ✦</h1>
+    <p class="tagline">今日のあなたに、そっと星のメッセージを。</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="daily" role="tab">今日の運勢</button>
+    <button class="tab" data-tab="omikuji" role="tab">おみくじ</button>
+    <button class="tab" data-tab="tarot" role="tab">タロット</button>
+    <button class="tab" data-tab="zodiac" role="tab">星座占い</button>
+  </nav>
+
+  <main>
+    <!-- 今日の運勢 -->
+    <section class="panel active" id="daily">
+      <div class="card">
+        <h2>今日の運勢</h2>
+        <p class="lead">お名前と生年月日を入力してください。</p>
+        <form id="dailyForm" class="form">
+          <label>お名前（ニックネーム可）
+            <input type="text" id="dailyName" placeholder="例）ほし　たろう" maxlength="20" autocomplete="off" />
+          </label>
+          <label>生年月日
+            <input type="date" id="dailyBirth" />
+          </label>
+          <button type="submit" class="btn">占う ✨</button>
+        </form>
+        <div class="result" id="dailyResult" hidden></div>
+      </div>
+    </section>
+
+    <!-- おみくじ -->
+    <section class="panel" id="omikuji">
+      <div class="card center">
+        <h2>おみくじ</h2>
+        <p class="lead">心を落ち着けて、そっと引いてください。</p>
+        <div class="omikuji-box" id="omikujiBox">
+          <div class="omikuji-lid">みくじ箱</div>
+        </div>
+        <button type="button" class="btn" id="omikujiBtn">おみくじを引く 🎋</button>
+        <div class="result" id="omikujiResult" hidden></div>
+      </div>
+    </section>
+
+    <!-- タロット -->
+    <section class="panel" id="tarot">
+      <div class="card center">
+        <h2>タロット占い（1枚引き）</h2>
+        <p class="lead">今のあなたに必要なカードを1枚。心に問いを思い浮かべて。</p>
+        <div class="tarot-deck" id="tarotDeck">
+          <div class="tarot-card back" id="tarotCard">
+            <span>✦</span>
+          </div>
+        </div>
+        <button type="button" class="btn" id="tarotBtn">カードを引く 🔮</button>
+        <div class="result" id="tarotResult" hidden></div>
+      </div>
+    </section>
+
+    <!-- 星座占い -->
+    <section class="panel" id="zodiac">
+      <div class="card">
+        <h2>今日の星座占いランキング</h2>
+        <p class="lead">あなたの星座を選ぶと、今日の順位とメッセージが表示されます。</p>
+        <div class="zodiac-grid" id="zodiacGrid"></div>
+        <div class="result" id="zodiacResult" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>占いはあくまでエンターテインメントです。今日を楽しむヒントにどうぞ。</p>
+    <p class="small">© 星読み占い</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
